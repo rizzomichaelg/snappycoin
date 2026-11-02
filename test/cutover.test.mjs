@@ -32,7 +32,10 @@ test('every retired entry and step is a crawlable, inert static redirect', async
 test('all booking and order links use the new root; pickup price is per bag',async()=>{
  const html=await readFile(resolve(root,'index.html'),'utf8');
  const bookingLinks=[...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].filter(m=>/Book a pickup|Book pickup|Schedule a pickup|Check an order|Pickup &amp; delivery/.test(m[2]));
- assert.ok(bookingLinks.length>=9);
+ assert.ok(bookingLinks.length>=8);
+ const header=html.match(/<header\b[\s\S]*?<\/header>/)[0];
+ assert.doesNotMatch(header,/Check an order/i);
+ assert.match(header,/Book a pickup/);
  for(const m of bookingLinks)assert.equal(m[1],book);
  assert.ok(html.includes('$30 per bag'));
  for(const {html} of pages)assert.doesNotMatch(html,/\$1\.50|\$15 minimum/);
