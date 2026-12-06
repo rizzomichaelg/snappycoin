@@ -55,8 +55,8 @@ ul { padding-left: 22px; }
 .nav-menu > summary::-webkit-details-marker { display: none; }
 .nav-menu[open] > summary .material-icons { transform: rotate(180deg); }
 .nav-submenu { position: absolute; top: calc(100% + 14px); left: -20px; width: 260px; margin: 0; padding: 10px; list-style: none; background: var(--white); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 24px rgb(9 46 99 / 8%); }
-.nav-submenu a { display: block; padding: 11px 12px; font-size: 15px; text-decoration: none; border-radius: 4px; }
-.nav-submenu a:hover { background: var(--light-bg); }
+.nav-submenu a { display: block; padding: 11px 12px; font-size: 15px; font-weight: 500; color: var(--primary-color); text-decoration: none; border-radius: 4px; }
+.nav-submenu a:hover, .nav-submenu a:focus-visible { background: var(--light-bg); text-decoration: underline; text-decoration-thickness: 2px; }
 .nav-booking { display: inline-flex; align-items: center; gap: 12px; padding: 10px 17px; border: 1px solid var(--primary-color); border-radius: 8px; color: var(--primary-color); font-size: 15px; font-weight: 700; text-decoration: none; }
 .nav-booking:hover { background: var(--light-bg); }
 .nav-booking .material-icons { font-size: 19px; }
@@ -135,7 +135,7 @@ ul { padding-left: 22px; }
 .service-comparison h2 a:hover { text-decoration: underline; }
 .service-comparison p { color: var(--muted-text); font-size: 15px; line-height: 1.6; }
 .service-comparison p + p { margin-top: 4px; }
-.service-comparison .pickup-price { color: var(--primary-color); font-size: 17px; font-weight: 700; }
+.service-price { color: var(--primary-color); font-size: 17px; font-weight: 700; }
 .service-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--primary-color); font-weight: 700; font-size: 14px; text-decoration: none; }
 .service-link::after { content: "\2192"; }
 .service-link:hover { text-decoration: underline; }
@@ -423,7 +423,7 @@ input::placeholder { color: #596b80; opacity: 1; }
   .nav-links .nav-link { display: block; padding-block: 10px; }
   .nav-menu > summary { padding-block: 10px; }
   .nav-submenu { position: static; width: 100%; border: 0; border-radius: 0; box-shadow: none; padding: 0 0 8px 18px; }
-  .nav-submenu .nav-link { padding: 9px 12px; }
+  .nav-links .nav-submenu a { padding: 9px 12px; }
   .nav-booking { justify-content: center; margin-top: 12px; }
   .hero-content { padding: 32px var(--gutter); }
   .hero-content h1 { font-size: 42px; }
