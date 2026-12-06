@@ -63,7 +63,7 @@ async function boot() {
   configureHandoff();
   if (!state.config.publicEnabled) return showUnavailable(state.config.message || "Pickup and delivery is not accepting bookings yet.");
   const price = state.config.pricing || {};
-  const pricePerLbCents = price.pricePerLbCents ?? 150;
+  const pricePerLbCents = price.pricePerLbCents ?? 180;
   $("[data-pud-current-price]").textContent = `${money(pricePerLbCents)}/lb`;
   $("[data-pud-minimum]").textContent = `${compactMoney(price.minimumCents ?? 1500)} minimum`;
   $("[data-review-pricing]").textContent = `${money(pricePerLbCents)}/lb · ${compactMoney(price.minimumCents ?? 1500)} minimum. Final total is based on actual weight after pickup.`;
