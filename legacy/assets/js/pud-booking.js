@@ -65,8 +65,8 @@ async function boot() {
   const price = state.config.pricing || {};
   const pricePerLbCents = price.pricePerLbCents ?? 180;
   $("[data-pud-current-price]").textContent = `${money(pricePerLbCents)}/lb`;
-  $("[data-pud-minimum]").textContent = `${compactMoney(price.minimumCents ?? 1500)} minimum`;
-  $("[data-review-pricing]").textContent = `${money(pricePerLbCents)}/lb · ${compactMoney(price.minimumCents ?? 1500)} minimum. Final total is based on actual weight after pickup.`;
+  $("[data-pud-minimum]").textContent = `${compactMoney(price.minimumCents ?? 2000)} minimum`;
+  $("[data-review-pricing]").textContent = `${money(pricePerLbCents)}/lb · ${compactMoney(price.minimumCents ?? 2000)} minimum. Final total is based on actual weight after pickup.`;
   $("[data-pud-service-area-offer]").hidden = price.deliveryFeeCents !== 0;
   await setupTurnstile(state.config.turnstileSiteKey);
   showStep(state.step);
